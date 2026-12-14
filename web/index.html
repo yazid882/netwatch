@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1976D2">
+<title>NetWatch — Mhtidap</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- SVG icon sprite (inline, no emoji) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 4a9 9 0 0 1 9 9h-2.2A6.8 6.8 0 0 0 12 6.2 6.8 6.8 0 0 0 5.2 13H3a9 9 0 0 1 9-9zm1 9.6 4.2-4.2 1.4 1.4-4.2 4.2a2 2 0 1 1-1.4-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 18.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 13c2 0 3.8.8 5.1 2.1l-1.8 1.8A4.7 4.7 0 0 0 12 15.5c-1.3 0-2.4.5-3.3 1.4L6.9 15.1A7.2 7.2 0 0 1 12 13zm0-5c3.6 0 6.9 1.4 9.3 3.8l-1.8 1.8A10.6 10.6 0 0 0 12 10.5c-2.9 0-5.5 1.1-7.5 3.1L2.7 11.8A13.2 13.2 0 0 1 12 8z" fill="currentColor" transform="translate(0,-2)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6L6.6 12.4l1.7-1.7 2.5 2.5 5-5 1.7 1.7z" fill="currentColor"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.3 4H3.5A9 9 0 1 0 12 3a9 9 0 0 0-7.4 3.9L3 5.3V11h5.7L6.4 8.7A7 7 0 0 1 12 5zm1 3h-2v5l4.5 2.7 1-1.7-3.5-2z" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h3.4v10zm6.3 0V4h3.4v16zm6.3 0v-7H20v7z" fill="currentColor"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l2.5-6 4 12 2.5-6H22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.1 15.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-5.2c-.7.4-.9.7-.9 1.6h-1.8c0-1.7.6-2.4 1.6-3 .7-.4 1-.8 1-1.4a1.5 1.5 0 1 0-3 0H8.6a3.4 3.4 0 1 1 6.8 0c0 1.3-.7 2.1-1.8 2.8z" fill="currentColor"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18h4v-9h-4M2 22h20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 7h2m3 0h2M8 11h2m3 0h2M8 15h2m3 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M12 5a7 7 0 0 1 6.3 4H21V5.5L18.6 8A9 9 0 1 0 21 12h-2a7 7 0 1 1-7-7z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V4h6v2m-8 0 1 14h8l1-14M10 10v6M14 10v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12m0-12L8 7m4-4 4 4M5 12v8h14v-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21zM11 10h2v5h-2zm0 6.5h2v2h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M5 20h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 20h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-header">
+  <div class="brand">
+    <img class="brand-logo" src="icons/icon.svg" alt="NetWatch logo">
+    <div>
+      <div class="brand-name" data-i18n="appName">NetWatch</div>
+      <div class="brand-tag"><span data-i18n="tagline">Watch your internet, catch every outage</span> · <span data-i18n="byBrand">by Mhtidap</span></div>
+    </div>
+  </div>
+  <button id="btnHeaderPremium" class="icon-btn gold" type="button" aria-label="Premium"><svg class="ic"><use href="#i-star"/></svg></button>
+</header>
+
+<main id="main">
+  <!-- ============ DASHBOARD ============ -->
+  <section id="screen-dashboard" class="screen active">
+    <div id="dashLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <div class="card status-card">
+      <div class="status-head">
+        <div>
+          <h1 data-i18n="dashboardTitle">Your connection</h1>
+          <div class="status-line"><span id="dashStatusDot" class="status-dot"></span><span id="dashStatusTitle" class="status-title">—</span></div>
+          <div id="dashStatusSub" class="muted">—</div>
+        </div>
+        <button id="btnDashRefresh" class="icon-btn" type="button" aria-label="Refresh"><svg class="ic"><use href="#i-refresh"/></svg></button>
+      </div>
+      <dl class="kv">
+        <div><dt data-i18n="monitoringLabel">Monitoring</dt><dd id="dashMonitoringState">—</dd></div>
+        <div><dt data-i18n="connectionType">Connection type</dt><dd><span id="dashTransport">—</span> <span id="dashSsid" class="muted small"></span></dd></div>
+        <div><dt data-i18n="lastCheck">Last check</dt><dd id="dashLastCheck">—</dd></div>
+      </dl>
+      <button id="btnMonitorToggle" class="btn primary monitor-btn" type="button">
+        <svg class="ic"><use href="#i-eye"/></svg><span id="monitorToggleLabel" data-i18n="startMonitoring">Start monitoring</span>
+      </button>
+      <p id="dashMonitorHint" class="muted small" data-i18n="monitoringOffHint"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="stat"><span class="stat-label" data-i18n="outagesToday">Outages today</span><span id="dashOutagesToday" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="downtimeToday">Downtime today</span><span id="dashDowntimeToday" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="uptimeToday">Uptime today</span><span id="dashUptimeToday" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="latestOutage">Latest outage</span><span id="dashLatestOutage" class="stat-value">—</span><span id="dashLatestSub" class="muted small"></span></div>
+    </div>
+
+    <div class="quick-grid">
+      <button id="btnDashStats" class="quick-card" type="button"><svg class="ic lg blue"><use href="#i-chart"/></svg><span data-i18n="quickStats">Statistics</span></button>
+      <button id="btnDashSpeed" class="quick-card" type="button"><svg class="ic lg teal"><use href="#i-gauge"/></svg><span data-i18n="quickSpeed">Speed test</span></button>
+      <button id="btnDashHistory" class="quick-card" type="button"><svg class="ic lg blue"><use href="#i-history"/></svg><span data-i18n="quickHistory">Outage history</span></button>
+      <button id="btnDashQuality" class="quick-card" type="button"><svg class="ic lg teal"><use href="#i-pulse"/></svg><span data-i18n="quickQuality">Quality check</span></button>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICS ============ -->
+  <section id="screen-stats" class="screen">
+    <h1 class="screen-title" data-i18n="statsTitle">Statistics</h1>
+    <div id="statsLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <div class="segmented" role="tablist">
+      <button type="button" data-stats-period="day" class="on" data-i18n="periodDay">Today</button>
+      <button type="button" data-stats-period="week" data-i18n="periodWeek">7 days</button>
+      <button type="button" data-stats-period="month" data-i18n="periodMonth">30 days</button>
+    </div>
+    <div class="card">
+      <div class="score-ring">
+        <div><div class="muted" data-i18n="stabilityScore">Stability score</div>
+        <div id="statScore" class="score-value">—</div></div>
+        <p class="muted small" data-i18n="stabilityDesc"></p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="stat"><span class="stat-label" data-i18n="outageCount">Outages</span><span id="statCount" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="totalDowntime">Total downtime</span><span id="statDowntime" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="avgOutage">Average outage</span><span id="statAvg" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="longestOutage">Longest outage</span><span id="statLongest" class="big-number">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="uptime">Uptime</span><span id="statUptime" class="big-number">—</span></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="chartTitle">Downtime by period</h2>
+      <div id="statsChart" class="chart-wrap"></div>
+      <p id="statsEmpty" class="muted hidden" data-i18n="noDataPeriod"></p>
+      <p class="muted small" data-i18n="statsNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ SPEED ============ -->
+  <section id="screen-speed" class="screen">
+    <h1 class="screen-title" data-i18n="speedTitle">Internet speed</h1>
+    <div id="speedLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <div class="card gauge-card">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+          <path class="gauge-track" d="M20 105 A85 85 0 0 1 180 105" fill="none"/>
+          <path id="gaugeArc" class="gauge-arc" d="M20 105 A85 85 0 0 1 180 105" fill="none"/>
+          <line id="gaugeNeedle" class="gauge-needle" x1="100" y1="105" x2="100" y2="42"/>
+          <circle class="gauge-hub" cx="100" cy="105" r="7"/>
+        </svg>
+        <div class="gauge-center"><div id="gaugeValue" class="gauge-value">0</div><div class="muted" data-i18n="mbps">Mbps</div></div>
+      </div>
+      <div id="speedPhase" class="phase">—</div>
+      <div id="speedProgressWrap" class="progress hidden"><div id="speedProgressBar" class="progress-bar"></div></div>
+      <p id="speedError" class="error-text hidden"></p>
+      <div class="cta-row center">
+        <button id="btnSpeedStart" class="btn primary big" type="button"><svg class="ic"><use href="#i-play"/></svg><span id="btnSpeedStartLabel" data-i18n="startTest">Start test</span></button>
+        <button id="btnSpeedCancel" class="btn danger big hidden" type="button"><svg class="ic"><use href="#i-x"/></svg><span data-i18n="cancelTest">Cancel test</span></button>
+      </div>
+      <p class="muted small center" data-i18n="speedTip"></p>
+    </div>
+    <div id="speedResults" class="card hidden">
+      <div class="card-head"><h2 data-i18n="results">Results</h2><span id="resDate" class="muted small"></span></div>
+      <div class="speed-row">
+        <div class="speed-cell"><svg class="ic blue"><use href="#i-down"/></svg><span data-i18n="download">Download</span><strong><span id="resDl">—</span> <small data-i18n="mbps">Mbps</small></strong></div>
+        <div class="speed-cell"><svg class="ic teal"><use href="#i-up"/></svg><span data-i18n="upload">Upload</span><strong><span id="resUl">—</span> <small data-i18n="mbps">Mbps</small></strong></div>
+        <div class="speed-cell"><span data-i18n="ping">Ping</span><strong><span id="resPing">—</span> <small data-i18n="ms">ms</small></strong></div>
+        <div class="speed-cell"><span data-i18n="jitter">Jitter</span><strong><span id="resJitter">—</span> <small data-i18n="ms">ms</small></strong></div>
+      </div>
+      <div id="speedCompare" class="compare muted"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="speedHistory">Speed test history</h2></div>
+      <p id="speedHistoryEmpty" class="muted hidden" data-i18n="speedHistoryEmpty"></p>
+      <div id="speedHistoryList" class="list"></div>
+      <button id="btnClearSpeed" class="btn danger-outline" type="button"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="clearSpeedHistory">Clear speed history</span></button>
+    </div>
+  </section>
+
+  <!-- ============ QUALITY ============ -->
+  <section id="screen-quality" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="qualityTitle">Connection quality</h1></div>
+    <div id="qualityLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <p class="muted" data-i18n="qualityIntro"></p>
+    <div class="card center">
+      <div id="qualityVerdict" class="verdict">—</div>
+      <p id="qualityVerdictDesc" class="muted"></p>
+      <p id="qualityEmpty" class="muted" data-i18n="qualityEmpty"></p>
+      <div id="qualityProgress" class="progress hidden"><div class="progress-bar indeterminate"></div></div>
+      <button id="btnRunQuality" class="btn primary big" type="button"><svg class="ic"><use href="#i-pulse"/></svg><span data-i18n="runQuality">Run quality check</span></button>
+    </div>
+    <div id="qualityResults" class="card hidden">
+      <dl class="kv">
+        <div><dt data-i18n="availability">Availability</dt><dd id="qAvailability">—</dd></div>
+        <div><dt data-i18n="latency">Latency</dt><dd id="qLatency">—</dd></div>
+        <div><dt data-i18n="jitter">Jitter</dt><dd id="qJitter">—</dd></div>
+        <div><dt data-i18n="packetLoss">Packet loss</dt><dd id="qLoss">—</dd></div>
+        <div><dt data-i18n="signal">Signal</dt><dd id="qSignal">—</dd></div>
+        <div><dt data-i18n="connectionType">Connection type</dt><dd id="qTransport">—</dd></div>
+        <div><dt data-i18n="ssid">Network name (SSID)</dt><dd id="qSsid">—</dd></div>
+        <div><dt data-i18n="band">Band</dt><dd id="qBand">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="screen-history" class="screen">
+    <h1 class="screen-title" data-i18n="historyTitle">Connection history</h1>
+    <div id="historyLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <div class="segmented" role="tablist">
+      <button type="button" data-history-filter="today" data-i18n="filterToday">Today</button>
+      <button type="button" data-history-filter="7d" data-i18n="filter7">7 days</button>
+      <button type="button" data-history-filter="30d" class="on" data-i18n="filter30">30 days</button>
+      <button type="button" data-history-filter="all" data-i18n="filterAll">All</button>
+    </div>
+    <div class="search-box">
+      <input id="historySearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search by date, network type…">
+    </div>
+    <p id="historyEmpty" class="muted center hidden" data-i18n="historyEmpty"></p>
+    <div id="historyList" class="list"></div>
+    <div class="cta-row">
+      <button id="btnExportJson" class="btn secondary" type="button"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="exportJson">Export JSON</span></button>
+      <button id="btnExportCsv" class="btn secondary" type="button"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="exportCsv">Export CSV</span></button>
+    </div>
+    <button id="btnClearHistory" class="btn danger-outline" type="button"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="clearHistory">Clear history</span></button>
+  </section>
+
+  <!-- ============ PROVIDER ============ -->
+  <section id="screen-provider" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="providerTitle">My provider</h1></div>
+    <div id="providerLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <p class="muted" data-i18n="providerIntro"></p>
+    <form id="providerForm" class="card">
+      <div class="field"><label for="provName" data-i18n="providerName">Provider name</label>
+        <input id="provName" type="text" autocomplete="off" data-i18n-placeholder="providerNamePlaceholder" placeholder="e.g. My fiber provider"></div>
+      <div class="field"><label for="provSpeed" data-i18n="subscribedSpeed">Subscribed speed (Mbps)</label>
+        <input id="provSpeed" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="provPrice" data-i18n="priceMonthly">Monthly price</label>
+        <input id="provPrice" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="provCurrency" data-i18n="currency">Currency</label>
+        <select id="provCurrency"><option value="MAD">MAD</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
+      <div class="field"><label for="provType" data-i18n="providerType">Connection type</label>
+        <select id="provType">
+          <option value="fiber" data-i18n="typeFiber">Fiber</option>
+          <option value="adsl" data-i18n="typeAdsl">ADSL</option>
+          <option value="4g" data-i18n="type4g">4G</option>
+          <option value="5g" data-i18n="type5g">5G</option>
+          <option value="other" data-i18n="typeOther">Other</option>
+        </select></div>
+      <div class="cta-row">
+        <button id="btnSaveProvider" class="btn primary big" type="submit"><span data-i18n="saveProvider">Save provider</span></button>
+        <button id="btnDeleteProvider" class="btn danger-outline hidden" type="button"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="deleteProvider">Delete provider</span></button>
+      </div>
+    </form>
+    <div class="card">
+      <h2 data-i18n="providerComparison">Subscription vs measurements</h2>
+      <p id="noProviderMsg" class="muted hidden" data-i18n="noProvider"></p>
+      <div id="provCompareBody"></div>
+      <p class="muted small" data-i18n="providerNeutralNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ REPORTS ============ -->
+  <section id="screen-reports" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="reportsTitle">Reports</h1></div>
+    <div id="reportsLimitation" class="banner warn hidden">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div><strong data-i18n="openInApp">Open in the Android app</strong><p data-i18n="openInAppDesc"></p></div>
+    </div>
+    <p class="muted" data-i18n="reportsIntro"></p>
+    <div class="card">
+      <h2 data-i18n="reportPeriod">Report period</h2>
+      <div class="segmented" role="tablist">
+        <button type="button" data-report-period="7d" data-i18n="period7">Last 7 days</button>
+        <button type="button" data-report-period="30d" class="on" data-i18n="period30">Last 30 days</button>
+        <button type="button" data-report-period="90d" data-i18n="period90">Last 90 days</button>
+      </div>
+      <ul id="reportIncludesList" class="tips"></ul>
+      <p class="muted small" data-i18n="reportNote"></p>
+      <button id="btnGeneratePdf" class="btn primary monitor-btn" type="button"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="generatePdf">Create the report</span></button>
+      <p id="reportStatus" class="muted center"></p>
+    </div>
+  </section>
+
+  <!-- ============ ASSISTANT ============ -->
+  <section id="screen-assistant" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="assistantTitle">Assistant</h1></div>
+    <p class="muted" data-i18n="assistantIntro"></p>
+    <div class="card">
+      <div class="muted" data-i18n="currentStatus">Current status</div>
+      <div class="status-line"><span id="assistantDot" class="status-dot"></span><strong id="assistantStatus">—</strong></div>
+      <div id="assistantSub" class="muted small"></div>
+    </div>
+    <div id="assistantList" class="list"></div>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section id="screen-more" class="screen">
+    <h1 class="screen-title" data-i18n="moreTitle">More</h1>
+    <div class="list">
+      <button id="btnMoreStats" class="menu-item" type="button"><svg class="ic lg blue"><use href="#i-chart"/></svg><span class="menu-text"><strong data-i18n="statsTitle">Statistics</strong><small data-i18n="moreStatsDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMoreQuality" class="menu-item" type="button"><svg class="ic lg teal"><use href="#i-pulse"/></svg><span class="menu-text"><strong data-i18n="qualityTitle">Connection quality</strong><small data-i18n="moreQualityDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMoreProvider" class="menu-item" type="button"><svg class="ic lg blue"><use href="#i-building"/></svg><span class="menu-text"><strong data-i18n="providerTitle">My provider</strong><small data-i18n="moreProviderDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMoreReports" class="menu-item" type="button"><svg class="ic lg teal"><use href="#i-doc"/></svg><span class="menu-text"><strong data-i18n="reportsTitle">Reports</strong><small data-i18n="moreReportsDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMoreAssistant" class="menu-item" type="button"><svg class="ic lg blue"><use href="#i-help"/></svg><span class="menu-text"><strong data-i18n="assistantTitle">Assistant</strong><small data-i18n="moreAssistantDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMorePremium" class="menu-item" type="button"><svg class="ic lg gold"><use href="#i-star"/></svg><span class="menu-text"><strong data-i18n="premiumTitle">Premium</strong><small data-i18n="morePremiumDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMoreSettings" class="menu-item" type="button"><svg class="ic lg blue"><use href="#i-settings"/></svg><span class="menu-text"><strong data-i18n="settingsTitle">Settings</strong><small data-i18n="moreSettingsDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      <button id="btnMorePrivacy" class="menu-item" type="button"><svg class="ic lg teal"><use href="#i-shield"/></svg><span class="menu-text"><strong data-i18n="privacyPolicy">Privacy policy</strong><small data-i18n="morePrivacyDesc"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="screen-settings" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="settingsTitle">Settings</h1></div>
+    <div class="card"><h2 data-i18n="language">Language</h2><div id="langOptions" class="option-row"></div></div>
+    <div class="card"><h2 data-i18n="theme">Theme</h2><div id="themeOptions" class="option-row"></div></div>
+    <div class="card">
+      <h2 data-i18n="checkInterval">Check interval</h2>
+      <div id="intervalOptions" class="option-row"></div>
+      <p class="muted small" data-i18n="checkIntervalDesc"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="notifications">Notifications</h2>
+      <div class="toggle-row"><span class="toggle-text"><strong data-i18n="alertDisconnect">Alert when internet cuts</strong><small data-i18n="alertDisconnectDesc"></small></span>
+        <span class="switch"><input id="setAlertDisconnect" type="checkbox"><span class="track"></span></span></div>
+      <div class="toggle-row"><span class="toggle-text"><strong data-i18n="alertRecovery">Alert when internet returns</strong><small data-i18n="alertRecoveryDesc"></small></span>
+        <span class="switch"><input id="setAlertRecovery" type="checkbox"><span class="track"></span></span></div>
+      <div class="toggle-row"><span class="toggle-text"><strong data-i18n="alertLong">Alert on long outages</strong><small data-i18n="alertLongDesc"></small></span>
+        <span class="switch"><input id="setAlertLong" type="checkbox"><span class="track"></span></span></div>
+      <div class="field"><label for="longThresholdInput"><span data-i18n="longThreshold">Long outage threshold</span> (<span data-i18n="longThresholdUnit">minutes</span>)</label>
+        <input id="longThresholdInput" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div class="toggle-row"><span class="toggle-text"><strong data-i18n="dailySummary">Daily summary</strong><small data-i18n="dailySummaryDesc"></small></span>
+        <span class="switch"><input id="setDailySummary" type="checkbox"><span class="track"></span></span></div>
+      <div class="toggle-row"><span class="toggle-text"><strong data-i18n="weeklySummary">Weekly summary</strong><small data-i18n="weeklySummaryDesc"></small></span>
+        <span class="switch"><input id="setWeeklySummary" type="checkbox"><span class="track"></span></span></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="permissionsTitle">Permissions</h2>
+      <div class="cta-row">
+        <button id="btnPermNotifications" class="btn secondary" type="button"><span data-i18n="permissionNotifications">Notifications</span> · <span data-i18n="grantPermission">Grant</span></button>
+        <button id="btnPermWifi" class="btn secondary" type="button"><span data-i18n="permissionWifi">WiFi network name</span> · <span data-i18n="grantPermission">Grant</span></button>
+      </div>
+      <p class="muted small" data-i18n="permissionWifiDesc"></p>
+      <button id="btnWifiSettings" class="btn secondary" type="button" data-i18n="openWifiSettings">Network settings</button>
+      <button id="btnAppSettings" class="btn secondary" type="button" data-i18n="openAppSettings">App settings</button>
+    </div>
+    <div class="note-box"><strong data-i18n="batteryTitle">Battery &amp; monitoring</strong><p data-i18n="batteryDesc"></p></div>
+    <div class="note-box"><strong data-i18n="dataUsageTitle">Data usage</strong><p data-i18n="dataUsageDesc"></p></div>
+    <div class="card">
+      <h2 data-i18n="exportData">Export data</h2>
+      <div class="cta-row">
+        <button id="btnSettingsExportJson" class="btn secondary" type="button"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="exportJson">Export JSON</span></button>
+        <button id="btnSettingsExportCsv" class="btn secondary" type="button"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="exportCsv">Export CSV</span></button>
+      </div>
+      <button id="btnSettingsClear" class="btn danger-outline" type="button"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="clearHistory">Clear history</span></button>
+      <button id="btnSettingsPrivacy" class="btn secondary" type="button"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="privacyPolicy">Privacy policy</span></button>
+    </div>
+    <div class="card">
+      <h2 data-i18n="about">About</h2>
+      <dl class="kv">
+        <div><dt data-i18n="appName">NetWatch</dt><dd><span data-i18n="byBrand">by Mhtidap</span></dd></div>
+        <div><dt data-i18n="version">Version</dt><dd id="aboutVersion">—</dd></div>
+        <div><dt data-i18n="contact">Contact</dt><dd data-i18n="contactPlaceholder"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ PREMIUM ============ -->
+  <section id="screen-premium" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="premiumTitle">Premium</h1></div>
+    <div class="card center premium-card">
+      <img class="premium-logo" src="icons/icon.svg" alt="">
+      <p data-i18n="premiumDesc"></p>
+      <ul id="premiumBenefitsList" class="tips start"></ul>
+      <div id="premiumActiveBanner" class="banner ok hidden"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="premiumActive"></span></div>
+      <button id="btnPremium" class="btn gold big" type="button"><svg class="ic"><use href="#i-star"/></svg><span data-i18n="premiumButton">Available in the Google Play version</span></button>
+      <p class="muted small" data-i18n="premiumNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section id="screen-privacy" class="screen">
+    <div class="screen-head"><button class="icon-btn back-btn" type="button" data-back-to="more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h1 class="screen-title" data-i18n="privacyTitle">Privacy policy</h1></div>
+    <div class="card"><div id="privacyBody"></div></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button id="tab-dashboard" class="tab active" type="button" data-tab="dashboard"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="navDashboard">Home</span></button>
+  <button id="tab-stats" class="tab" type="button" data-tab="stats"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="navStats">Statistics</span></button>
+  <button id="tab-speed" class="tab" type="button" data-tab="speed"><svg class="ic"><use href="#i-gauge"/></svg><span data-i18n="navSpeed">Speed</span></button>
+  <button id="tab-history" class="tab" type="button" data-tab="history"><svg class="ic"><use href="#i-history"/></svg><span data-i18n="navHistory">History</span></button>
+  <button id="tab-more" class="tab" type="button" data-tab="more"><svg class="ic"><use href="#i-dots"/></svg><span data-i18n="navMore">More</span></button>
+</nav>
+
+<!-- Onboarding overlay -->
+<div id="onboarding" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="overlay-card">
+    <div id="obStep1" class="ob-step">
+      <img class="ob-logo" src="icons/icon.svg" alt="NetWatch logo">
+      <h1 data-i18n="obWelcomeTitle">Welcome to NetWatch</h1>
+      <p class="muted" data-i18n="obWelcomeDesc"></p>
+      <button id="btnObNext1" class="btn primary big" type="button" data-i18n="obNext">Next</button>
+    </div>
+    <div id="obStep2" class="ob-step hidden">
+      <h1 data-i18n="obLangTitle">Choose your language</h1>
+      <p class="muted" data-i18n="obLangDesc"></p>
+      <div id="obLangOptions" class="option-col"></div>
+      <button id="btnObNext2" class="btn primary big" type="button" data-i18n="obNext">Next</button>
+    </div>
+    <div id="obStep3" class="ob-step hidden">
+      <svg class="ic xl blue"><use href="#i-eye"/></svg>
+      <h1 data-i18n="obHowTitle">How monitoring works</h1>
+      <p class="muted" data-i18n="obHowDesc"></p>
+      <button id="btnObNext3" class="btn primary big" type="button" data-i18n="obNext">Next</button>
+    </div>
+    <div id="obStep4" class="ob-step hidden">
+      <svg class="ic xl blue"><use href="#i-shield"/></svg>
+      <h1 data-i18n="obPermTitle">Permissions</h1>
+      <p class="muted" data-i18n="obPermDesc"></p>
+      <button id="btnObStart" class="btn primary big" type="button" data-i18n="obStartMonitoring">Start monitoring</button>
+      <button id="btnObLater" class="btn secondary big" type="button" data-i18n="obLater">Later</button>
+    </div>
+    <div class="ob-footer">
+      <div id="obDots" class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <button id="btnObSkip" class="link-btn" type="button" data-i18n="obSkip">Skip</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div id="confirmModal" class="overlay hidden" role="alertdialog" aria-modal="true">
+  <div class="overlay-card small">
+    <p id="confirmText"></p>
+    <div class="cta-row">
+      <button id="btnConfirmNo" class="btn secondary" type="button" data-i18n="cancel">Cancel</button>
+      <button id="btnConfirmYes" class="btn danger" type="button" data-i18n="confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
