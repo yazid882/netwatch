@@ -1,0 +1,36 @@
+# Dependencies / Node
+node_modules/
+npm-debug.log*
+
+# Android / Gradle
+.gradle/
+build/
+android/build/
+android/app/build/
+android/.gradle/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config & secrets — real AdMob IDs, signing keys, API keys
+local.properties
+android/local.properties
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Built packages
+*.apk
+*.aab
+*.ap_
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
