@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radar rings + WiFi arcs + pulse line (from web/icons/icon.svg),
+     108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- radar rings (centre 54,49) -->
+    <path
+        android:pathData="M54,49 m-31,0 a31,31 0 1,0 62,0 a31,31 0 1,0 -62,0"
+        android:strokeWidth="4"
+        android:strokeColor="#73FFFFFF"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,49 m-20,0 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0"
+        android:strokeWidth="4"
+        android:strokeColor="#73FFFFFF"
+        android:fillColor="#00000000" />
+    <!-- WiFi arcs -->
+    <path
+        android:pathData="M29.5,43.9 A34.6,34.6 0 0,1 78.5,43.9"
+        android:strokeWidth="6.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M39.2,55.4 A20.7,20.7 0 0,1 68.8,55.4"
+        android:strokeWidth="6.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- dot -->
+    <path
+        android:pathData="M54,66.7 m-5.7,0 a5.7,5.7 0 1,0 11.4,0 a5.7,5.7 0 1,0 -11.4,0"
+        android:fillColor="#FFFFFF" />
+    <!-- pulse line -->
+    <path
+        android:pathData="M20.3,88.6 h19.4 l5.5,-9.3 7.6,16 5.5,-6.7 h29.5"
+        android:strokeWidth="5.5"
+        android:strokeColor="#B3E5FC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>
