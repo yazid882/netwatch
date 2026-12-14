@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Internet probes / speed test / ads, and reading network state
+         for the foreground-only monitoring engine. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Read Wi-Fi connection info (SSID/RSSI/frequency). -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Disconnect / recovery / long-outage / summary alerts while the
+         app is running. Requested at runtime (API 33+) only after the
+         web UI explains why; never at startup. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- API 33+: unlocks the SSID. neverForLocation = we never derive
+         location from Wi-Fi scans. Requested at runtime only after the
+         web UI explains why; never at startup. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <!-- Below API 33 the SSID requires location permission. maxSdkVersion
+         keeps location out of the app entirely on Android 13+, where
+         NEARBY_WIFI_DEVICES above is used instead. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <!-- Required by Google Play / AdMob for advertising ID access. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <!-- Deliberately absent (foreground-only design): no
+         FOREGROUND_SERVICE, no RECEIVE_BOOT_COMPLETED, no WAKE_LOCK,
+         no exact-alarm permission, no background location. Monitoring
+         runs only while the Activity is alive. The AdMob dependency
+         graph pulls in WorkManager/Room, whose manifests would add
+         exactly those permissions plus a foreground service and a boot
+         reschedule receiver — strip them so the merged manifest stays
+         foreground-only (NetWatch never schedules background work). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.WAKE_LOCK"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NetWatch"
+        android:usesCleartextTraffic="false">
+
+        <!-- AdMob App ID: Google TEST ID by default (see app/build.gradle.kts;
+             override with -PadmobAppId=... for the real Play release). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- WorkManager/Room library components stripped (see above):
+             no background jobs, no foreground service, no boot receiver.
+             The only remaining service in the merged manifest is the
+             AdMob SDK's own AdService (not a foreground service). -->
+        <service android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
+        <service android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            tools:node="remove" />
+        <service android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            tools:node="remove" />
+        <service android:name="androidx.room.MultiInstanceInvalidationService"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            tools:node="remove" />
+        <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            tools:node="remove" />
+
+        <!-- Serves exported JSON/CSV/PDF copies from cacheDir to the
+             share sheet. Own provider: no AndroidX FileProvider needed.
+             Not exported; access only via per-URI grants. -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.yazid882.netwatch.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
